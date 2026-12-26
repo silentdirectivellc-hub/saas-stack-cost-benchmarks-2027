@@ -1,0 +1,664 @@
+{
+  "schema_version": "1.0.0",
+  "model_version": "2027.1",
+  "published_date": "2026-12-26",
+  "publisher": "StackAudit Media (Silent Directive LLC)",
+  "hub_url": "https://bm12-stackaudit.pages.dev/",
+  "repository_url": "https://github.com/silentdirectivellc-hub/saas-stack-cost-benchmarks-2027",
+  "disclosure": "FTC 16 CFR Part 255: Outbound partner links use tracked /t/<slug> routes and may earn recurring affiliate commissions at no additional cost to buyers. FTC 16 CFR 461.2: Silent Directive LLC is an independent commercial publisher with no government affiliation.",
+  "methodology_constants": {
+    "unattributed_ad_spend_waste_rate": 0.12,
+    "server_side_attributed_residual_rate": 0.04,
+    "recoverable_ad_efficiency_rate": 0.08,
+    "weeks_per_month": 4.33,
+    "missed_call_close_rate": 0.22,
+    "ai_receptionist_capture_lift": 0.65,
+    "audit_pack_price_usd": 49
+  },
+  "legacy_cost_benchmarks_2027": [
+    {
+      "id": "enterprise_attribution",
+      "name": "Enterprise multi-touch attribution suite (e.g., Northbeam / Triple Whale Pro)",
+      "category": "ad_attribution",
+      "monthly_usd": 499,
+      "per_seat": false,
+      "overlap_group": "attribution"
+    },
+    {
+      "id": "bi_connector",
+      "name": "Ad-spend BI connector & Looker refresh layer (e.g., Supermetrics / Funnel)",
+      "category": "ad_attribution",
+      "monthly_usd": 199,
+      "per_seat": false,
+      "overlap_group": "attribution"
+    },
+    {
+      "id": "legacy_click_tracker",
+      "name": "Standalone link & UTM tracker",
+      "category": "ad_attribution",
+      "monthly_usd": 129,
+      "per_seat": false,
+      "overlap_group": "attribution"
+    },
+    {
+      "id": "enterprise_crm",
+      "name": "Tiered enterprise CRM seat (e.g., HubSpot Sales Pro / Salesforce Pro)",
+      "category": "crm_sales",
+      "monthly_usd": 100,
+      "per_seat": true,
+      "overlap_group": "sales_crm"
+    },
+    {
+      "id": "standalone_dialer",
+      "name": "Standalone cloud power dialer seat (e.g., Aircall / Orum / Kixie)",
+      "category": "crm_sales",
+      "monthly_usd": 85,
+      "per_seat": true,
+      "overlap_group": "sales_crm"
+    },
+    {
+      "id": "standalone_sms_seq",
+      "name": "Separate SMS & email cadence add-on seat",
+      "category": "crm_sales",
+      "monthly_usd": 65,
+      "per_seat": true,
+      "overlap_group": "sales_crm"
+    },
+    {
+      "id": "outbound_data_bundle",
+      "name": "Fragmented outbound enrichment & inbox tool stack",
+      "category": "lead_outbound",
+      "monthly_usd": 349,
+      "per_seat": false,
+      "overlap_group": "outbound_ops"
+    },
+    {
+      "id": "enterprise_fsm",
+      "name": "Enterprise field-service suite (base + per-truck dispatch fees)",
+      "category": "crm_field",
+      "monthly_usd": 520,
+      "per_seat": false,
+      "overlap_group": "field_crm"
+    },
+    {
+      "id": "separate_quoting_app",
+      "name": "Standalone proposal & on-site estimating app",
+      "category": "crm_field",
+      "monthly_usd": 99,
+      "per_seat": false,
+      "overlap_group": "field_crm"
+    },
+    {
+      "id": "reputation_followup",
+      "name": "Separate review & homeowner SMS follow-up platform",
+      "category": "crm_field",
+      "monthly_usd": 249,
+      "per_seat": false,
+      "overlap_group": "field_crm"
+    },
+    {
+      "id": "lead_agency_retainer",
+      "name": "Traditional local lead-gen retainer (fixed monthly management fee)",
+      "category": "lead_outbound",
+      "monthly_usd": 1250,
+      "per_seat": false,
+      "overlap_group": "local_leads"
+    },
+    {
+      "id": "video_editor_retainer",
+      "name": "Recurring short-form video clipping & captioning contractor",
+      "category": "creator_video",
+      "monthly_usd": 450,
+      "per_seat": false,
+      "overlap_group": "creator_video"
+    }
+  ],
+  "reference_presets": {
+    "b2b_agency": {
+      "label": "B2B Performance Agency (5 sales seats, $18k/mo ad spend)",
+      "inputs": {
+        "tools": [
+          "enterprise_attribution",
+          "bi_connector",
+          "enterprise_crm",
+          "standalone_dialer",
+          "standalone_sms_seq",
+          "outbound_data_bundle",
+          "video_editor_retainer"
+        ],
+        "monthly_ad_spend": 18000,
+        "sales_seats": 5,
+        "receptionist_spend": 0,
+        "missed_calls_per_week": 0,
+        "avg_deal_value": 3500,
+        "has_server_side_capi": false,
+        "is_ecommerce": false
+      },
+      "computed_summary": {
+        "health_score": 28,
+        "grade": "F",
+        "current_monthly_stack_usd": 2747,
+        "recommended_monthly_stack_usd": 1023,
+        "hard_monthly_savings_usd": 1724,
+        "hard_annual_savings_usd": 20688,
+        "overlap_waste_monthly_usd": 949,
+        "attribution_leak_monthly_usd": 1440,
+        "missed_call_leak_monthly_usd": 0,
+        "total_monthly_impact_usd": 3164,
+        "total_annual_impact_usd": 37968,
+        "audit_pack_payback_days": 0.9
+      }
+    },
+    "home_service": {
+      "label": "Home-Service Contractor (6 trucks, $6k/mo ads, live answering)",
+      "inputs": {
+        "tools": [
+          "legacy_click_tracker",
+          "enterprise_fsm",
+          "separate_quoting_app",
+          "reputation_followup",
+          "lead_agency_retainer"
+        ],
+        "monthly_ad_spend": 6000,
+        "sales_seats": 1,
+        "receptionist_spend": 1350,
+        "missed_calls_per_week": 14,
+        "avg_deal_value": 1850,
+        "has_server_side_capi": false,
+        "is_ecommerce": false
+      },
+      "computed_summary": {
+        "health_score": 24,
+        "grade": "F",
+        "current_monthly_stack_usd": 3597,
+        "recommended_monthly_stack_usd": 724,
+        "hard_monthly_savings_usd": 2873,
+        "hard_annual_savings_usd": 34476,
+        "overlap_waste_monthly_usd": 348,
+        "attribution_leak_monthly_usd": 480,
+        "missed_call_leak_monthly_usd": 16037,
+        "total_monthly_impact_usd": 19390,
+        "total_annual_impact_usd": 232680,
+        "audit_pack_payback_days": 0.5
+      }
+    },
+    "lean_saas": {
+      "label": "Lean B2B SaaS / Info Brand (3 reps, $9k/mo ad spend)",
+      "inputs": {
+        "tools": [
+          "enterprise_attribution",
+          "bi_connector",
+          "enterprise_crm",
+          "standalone_dialer",
+          "video_editor_retainer"
+        ],
+        "monthly_ad_spend": 9000,
+        "sales_seats": 3,
+        "receptionist_spend": 0,
+        "missed_calls_per_week": 0,
+        "avg_deal_value": 2400,
+        "has_server_side_capi": false,
+        "is_ecommerce": false
+      },
+      "computed_summary": {
+        "health_score": 25,
+        "grade": "F",
+        "current_monthly_stack_usd": 1703,
+        "recommended_monthly_stack_usd": 525,
+        "hard_monthly_savings_usd": 1178,
+        "hard_annual_savings_usd": 14136,
+        "overlap_waste_monthly_usd": 454,
+        "attribution_leak_monthly_usd": 720,
+        "missed_call_leak_monthly_usd": 0,
+        "total_monthly_impact_usd": 1898,
+        "total_annual_impact_usd": 22776,
+        "audit_pack_payback_days": 1.2
+      }
+    },
+    "dtc_ecom": {
+      "label": "DTC E-Commerce Store ($25k/mo Meta/Google ad spend)",
+      "inputs": {
+        "tools": [
+          "enterprise_attribution",
+          "bi_connector",
+          "legacy_click_tracker",
+          "video_editor_retainer"
+        ],
+        "monthly_ad_spend": 25000,
+        "sales_seats": 0,
+        "receptionist_spend": 0,
+        "missed_calls_per_week": 0,
+        "avg_deal_value": 165,
+        "has_server_side_capi": false,
+        "is_ecommerce": true
+      },
+      "computed_summary": {
+        "health_score": 38,
+        "grade": "F",
+        "current_monthly_stack_usd": 1277,
+        "recommended_monthly_stack_usd": 178,
+        "hard_monthly_savings_usd": 1099,
+        "hard_annual_savings_usd": 13188,
+        "overlap_waste_monthly_usd": 328,
+        "attribution_leak_monthly_usd": 2000,
+        "missed_call_leak_monthly_usd": 0,
+        "total_monthly_impact_usd": 3099,
+        "total_annual_impact_usd": 37188,
+        "audit_pack_payback_days": 1.3
+      }
+    }
+  },
+  "verified_partner_benchmarks_2027": [
+    {
+      "id": "cometly_us",
+      "slug": "cometly",
+      "name": "Cometly",
+      "category": "ad_attribution",
+      "status": "APPROVED_LIVE_INBOUND_ONLY",
+      "track_path": "/t/cometly",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/cometly",
+      "monthly_base_usd": 199,
+      "per_seat": false,
+      "price_band": "$199-$399/mo",
+      "ideal_for": "$5k-$100k/mo paid media teams needing clean Meta & Google CAPI attribution",
+      "replaces": [
+        "enterprise_attribution",
+        "bi_connector"
+      ],
+      "channel_policy": "inbound_content_only",
+      "policy_note": "Inbound editorial & search routing only (Section 4.2 compliant)",
+      "commission_disclosure": "30% recurring partner commission (12 months)",
+      "entity": "Comet LLC (Newtown, PA)"
+    },
+    {
+      "id": "clickmagick",
+      "slug": "clickmagick",
+      "name": "ClickMagick",
+      "category": "ad_attribution",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/clickmagick",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/clickmagick",
+      "monthly_base_usd": 79,
+      "per_seat": false,
+      "price_band": "$79-$199/mo",
+      "ideal_for": "$1k-$15k/mo direct-response funnels needing true cross-device click attribution",
+      "replaces": [
+        "legacy_click_tracker",
+        "bi_connector"
+      ],
+      "channel_policy": "inbound_content_only",
+      "policy_note": "Inbound editorial & search routing only",
+      "commission_disclosure": "35% lifetime recurring partner commission",
+      "entity": "ClickMagick (US)"
+    },
+    {
+      "id": "hyros_inc",
+      "slug": "hyros",
+      "name": "Hyros",
+      "category": "ad_attribution",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/hyros",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/hyros",
+      "monthly_base_usd": 350,
+      "per_seat": false,
+      "price_band": "$350-$990/mo",
+      "ideal_for": "$15k+/mo high-ticket call funnels, agencies, and info/SaaS advertisers",
+      "replaces": [
+        "enterprise_attribution",
+        "bi_connector"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "90-day written attribution guarantee; built for $5k-$15k+/mo ad budgets",
+      "commission_disclosure": "10-20% lifetime recurring partner commission",
+      "entity": "Hyros Inc. (US Ad-Tracking SaaS)"
+    },
+    {
+      "id": "segmetrics_us",
+      "slug": "segmetrics",
+      "name": "SegMetrics",
+      "category": "ad_attribution",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/segmetrics",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/segmetrics",
+      "monthly_base_usd": 175,
+      "per_seat": false,
+      "price_band": "$175-$375/mo",
+      "ideal_for": "Sub-$15k/mo subscription and CRM-driven funnels needing LTV attribution",
+      "replaces": [
+        "enterprise_attribution",
+        "bi_connector"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "No minimum ad-spend threshold; connects ad clicks to CRM LTV",
+      "commission_disclosure": "15-30% recurring partner commission (12 months)",
+      "entity": "SegMetrics (Portland, OR)"
+    },
+    {
+      "id": "anytrack",
+      "slug": "anytrack",
+      "name": "AnyTrack",
+      "category": "ad_attribution",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/anytrack",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/anytrack",
+      "monthly_base_usd": 50,
+      "per_seat": false,
+      "price_band": "$50-$150/mo",
+      "ideal_for": "Lean marketing teams automating Meta CAPI and Google Ads offline conversions",
+      "replaces": [
+        "legacy_click_tracker"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "No-code conversion API sync across forms, calendars, and checkouts",
+      "commission_disclosure": "Recurring partner commission",
+      "entity": "AnyTrack Analytics Inc."
+    },
+    {
+      "id": "redtrack",
+      "slug": "redtrack",
+      "name": "RedTrack",
+      "category": "ad_attribution",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/redtrack",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/redtrack",
+      "monthly_base_usd": 149,
+      "per_seat": false,
+      "price_band": "$149-$249/mo",
+      "ideal_for": "Media buyers running multi-network paid campaigns with server-side S2S tracking",
+      "replaces": [
+        "legacy_click_tracker",
+        "bi_connector"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "Server-side S2S attribution + automated cost sync across ad networks",
+      "commission_disclosure": "Recurring partner commission",
+      "entity": "RedTrack"
+    },
+    {
+      "id": "usermaven",
+      "slug": "usermaven",
+      "name": "Usermaven",
+      "category": "ad_attribution",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/usermaven",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/usermaven",
+      "monthly_base_usd": 49,
+      "per_seat": false,
+      "price_band": "$49-$99/mo",
+      "ideal_for": "B2B SaaS teams replacing GA4 complexity with privacy-safe funnel attribution",
+      "replaces": [
+        "bi_connector"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "Cookieless-ready product & multi-touch funnel attribution",
+      "commission_disclosure": "Recurring partner commission",
+      "entity": "Usermaven (FirstPromoter)"
+    },
+    {
+      "id": "trackbee",
+      "slug": "trackbee",
+      "name": "TrackBee",
+      "category": "ad_attribution",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/trackbee",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/trackbee",
+      "monthly_base_usd": 149,
+      "per_seat": false,
+      "price_band": "$149-$299/mo",
+      "ideal_for": "Shopify & DTC stores enriching Meta, TikTok, and Google server-side events",
+      "replaces": [
+        "enterprise_attribution"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "Persistent first-party storefront shopper identity enrichment",
+      "commission_disclosure": "Recurring partner commission",
+      "entity": "TrackBee"
+    },
+    {
+      "id": "oncrew_ai",
+      "slug": "oncrew",
+      "name": "OnCrew",
+      "category": "ai_receptionist",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/oncrew",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/oncrew",
+      "monthly_base_usd": 149,
+      "per_seat": false,
+      "price_band": "$99-$349/mo",
+      "ideal_for": "Home-service contractors booking estimates 24/7 while crews are on roofs or job sites",
+      "replaces": [
+        "answering_service"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "24/7 AI call answering, homeowner qualification, and calendar booking",
+      "commission_disclosure": "25% recurring partner commission (12 months)",
+      "entity": "OnCrew (US AI Receptionist for Home-Service Contractors)"
+    },
+    {
+      "id": "mairyai_us",
+      "slug": "mairyai",
+      "name": "MairyAI",
+      "category": "ai_receptionist",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/mairyai",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/mairyai",
+      "monthly_base_usd": 199,
+      "per_seat": false,
+      "price_band": "$199-$499/mo",
+      "ideal_for": "Service shops wanting a 14-day free trial and clear AI-disclosed call summaries",
+      "replaces": [
+        "answering_service"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "14-day free trial, month-to-month with setup included",
+      "commission_disclosure": "40% lifetime recurring partner commission",
+      "entity": "Anabtawi Labs LLC d/b/a MairyAI (485 Brickell Ave, Miami, FL 33131)"
+    },
+    {
+      "id": "nextphone_us",
+      "slug": "nextphone",
+      "name": "NextPhone",
+      "category": "ai_receptionist",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/nextphone",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/nextphone",
+      "monthly_base_usd": 199,
+      "per_seat": false,
+      "price_band": "$199-$599/mo",
+      "ideal_for": "Multi-line local businesses replacing $1,500+/mo answering services with instant SMS logs",
+      "replaces": [
+        "answering_service"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "Always-on AI answering with structured caller detail SMS dispatch",
+      "commission_disclosure": "25% recurring partner commission (12 months)",
+      "entity": "NextPhone (US AI Receptionist SaaS)"
+    },
+    {
+      "id": "quoteiq_llc",
+      "slug": "quoteiq",
+      "name": "QuoteIQ",
+      "category": "crm_field",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/quoteiq",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/quoteiq",
+      "monthly_base_usd": 79,
+      "per_seat": false,
+      "price_band": "$29-$199/mo",
+      "ideal_for": "Contractors consolidating estimating, automated follow-up, and field CRM without enterprise seat taxes",
+      "replaces": [
+        "enterprise_fsm",
+        "separate_quoting_app",
+        "reputation_followup"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "Built by operators for home services; promo code RWWWBDTG supported",
+      "commission_disclosure": "40% lifetime recurring partner commission",
+      "entity": "QuoteIQ LLC (Savannah, GA)"
+    },
+    {
+      "id": "jobfield_llc",
+      "slug": "jobfield",
+      "name": "JobField",
+      "category": "crm_field",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/jobfield",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/jobfield",
+      "monthly_base_usd": 49,
+      "per_seat": false,
+      "price_band": "$49-$129/mo",
+      "ideal_for": "Owner-operated 1-5 truck trades needing lightweight dispatch and job tracking",
+      "replaces": [
+        "separate_quoting_app",
+        "enterprise_fsm"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "Lightweight field workflow without heavy onboarding lock-in",
+      "commission_disclosure": "20% recurring partner commission (12 months)",
+      "entity": "JobField LLC (Florida US LLC)"
+    },
+    {
+      "id": "workiz",
+      "slug": "workiz",
+      "name": "Workiz",
+      "category": "crm_field",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/workiz",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/workiz",
+      "monthly_base_usd": 198,
+      "per_seat": false,
+      "price_band": "$198-$325/mo",
+      "ideal_for": "Growing 5-25 tech service fleets needing dispatch boards, invoicing, and call tracking",
+      "replaces": [
+        "enterprise_fsm",
+        "reputation_followup"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "Partner demo includes up to 2 months free eligibility",
+      "commission_disclosure": "Partner referral program milestone credit",
+      "entity": "Workiz Inc. (San Diego, CA, USA)"
+    },
+    {
+      "id": "close_com",
+      "slug": "close",
+      "name": "Close CRM",
+      "category": "crm_sales",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/close",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/close",
+      "monthly_base_usd": 99,
+      "per_seat": true,
+      "price_band": "$49-$139/seat/mo",
+      "ideal_for": "B2B sales teams and agencies collapsing CRM + power dialer + SMS + sequences into one seat",
+      "replaces": [
+        "enterprise_crm",
+        "standalone_dialer",
+        "standalone_sms_seq"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "Native calling, SMS, and email workflows built into core seat price",
+      "commission_disclosure": "30% recurring partner commission (12 months)",
+      "entity": "Elastic Inc. d/b/a Close (San Francisco, CA)"
+    },
+    {
+      "id": "cold_iq_dub",
+      "slug": "coldiq",
+      "name": "Cold IQ",
+      "category": "lead_outbound",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/coldiq",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/coldiq",
+      "monthly_base_usd": 149,
+      "per_seat": false,
+      "price_band": "$149-$399/mo",
+      "ideal_for": "B2B outbound teams auditing enrichment, deliverability, and prospecting tool overlap",
+      "replaces": [
+        "outbound_data_bundle"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "Curated outbound sales tech workflows and playbooks",
+      "commission_disclosure": "Recurring partner commission (Dub Partners)",
+      "entity": "Cold IQ (Dub Partners)"
+    },
+    {
+      "id": "clientswing_llc",
+      "slug": "clientswing",
+      "name": "ClientSwing",
+      "category": "lead_outbound",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/clientswing",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/clientswing",
+      "monthly_base_usd": 297,
+      "per_seat": false,
+      "price_band": "$297-$497/mo",
+      "ideal_for": "Local service companies replacing $1,250+/mo retainers with month-to-month booked estimates",
+      "replaces": [
+        "lead_agency_retainer"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "Month-to-month terms backed by a 30-day guarantee",
+      "commission_disclosure": "20% lifetime recurring partner commission",
+      "entity": "ClientSwing LLC (Sheridan, WY / Los Angeles, CA)"
+    },
+    {
+      "id": "networx_affiliate",
+      "slug": "networx",
+      "name": "Networx",
+      "category": "lead_outbound",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/networx",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/networx",
+      "monthly_base_usd": 0,
+      "per_seat": false,
+      "price_band": "Pay-per-lead ($35-$95/lead, $0 retainer)",
+      "ideal_for": "Licensed home-improvement contractors wanting zero-retainer homeowner project inquiries",
+      "replaces": [
+        "lead_agency_retainer"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "No monthly software subscription; pay per matched local project inquiry",
+      "commission_disclosure": "$20 partner referral fee per eligible contractor signup",
+      "entity": "Networx Systems, Inc. (US Home-Improvement Contractor Marketplace)"
+    },
+    {
+      "id": "opusclip",
+      "slug": "opusclip",
+      "name": "OpusClip",
+      "category": "creator_video",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/opusclip",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/opusclip",
+      "monthly_base_usd": 29,
+      "per_seat": false,
+      "price_band": "$19-$29/mo",
+      "ideal_for": "B2B content & agency teams cutting webinar/podcast recordings into short clips without editor retainers",
+      "replaces": [
+        "video_editor_retainer"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "Automated reframing, speaker tracking, and caption export",
+      "commission_disclosure": "Recurring partner commission",
+      "entity": "OpusClip (US)"
+    },
+    {
+      "id": "vizard",
+      "slug": "vizard",
+      "name": "Vizard",
+      "category": "creator_video",
+      "status": "APPROVED_LIVE",
+      "track_path": "/t/vizard",
+      "hosted_track_url": "https://bm12-stackaudit.pages.dev/t/vizard",
+      "monthly_base_usd": 20,
+      "per_seat": false,
+      "price_band": "$16-$30/mo",
+      "ideal_for": "Lean marketing teams repurposing demos and founder interviews into captioned social assets",
+      "replaces": [
+        "video_editor_retainer"
+      ],
+      "channel_policy": "inbound_and_optin",
+      "policy_note": "Browser-based transcript editing and multi-aspect export",
+      "commission_disclosure": "Recurring partner commission",
+      "entity": "Vizard, Corp."
+    }
+  ]
+}
